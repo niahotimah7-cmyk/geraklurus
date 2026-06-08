@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Gerak Lurus Kelas XI SMA Fase F</title>
+    <!-- Google Fonts for professional typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for beautiful math equations rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-bottom: 2px solid #38bdf8;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-title h1 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #38bdf8;
+            letter-spacing: 0.5px;
+        }
+
+        .header-title p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .header-meta {
+            text-align: right;
+        }
+
+        .header-meta .school {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #f8fafc;
+        }
+
+        .header-meta .author {
+            font-size: 0.8rem;
+            color: #38bdf8;
+        }
+
+        /* Main Workspace layout (16:9 ratio distribution) */
+        .workspace {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 70px);
+            overflow: hidden;
+        }
+
+        /* Left Panel Styles */
+        .panel-left {
+            width: 50%;
+            background-color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #334155;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            background-color: #0f172a;
+            padding: 8px 16px 0 16px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            transition: all 0.3s ease;
+            margin-right: 4px;
+        }
+
+        .tab-btn:hover {
+            color: #f1f5f9;
+            background-color: rgba(56, 189, 248, 0.1);
+        }
+
+        .tab-btn.active {
+            color: #38bdf8;
+            background-color: #1e293b;
+            border-top: 3px solid #38bdf8;
+            font-weight: 600;
+        }
+
+        /* Content Area inside Left Panel */
+        .content-container {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & Content UI Card Styles */
+        h2 {
+            font-size: 1.4rem;
+            color: #38bdf8;
+            margin-bottom: 16px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 10px;
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .card {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #f8fafc;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Math Display Styling */
+        .formula-block {
+            background-color: #0f172a;
+            border-left: 3px solid #e2e8f0;
+            padding: 12px;
+            margin: 12px 0;
+            text-align: center;
+            font-size: 1.1rem;
+            border-radius: 4px;
+        }
+
+        /* Quiz / Evaluation UI */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .quiz-progress {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 12px;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #f8fafc;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .option-item {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-item:hover {
+            background-color: #1e293b;
+            border-color: #475569;
+            transform: translateX(4px);
+        }
+
+        .option-item.selected {
+            border-color: #38bdf8;
+            background-color: rgba(56, 189, 248, 0.1);
+        }
+
+        .option-item.correct {
+            border-color: #22c55e !important;
+            background-color: rgba(34, 197, 94, 0.15) !important;
+        }
+
+        .option-item.incorrect {
+            border-color: #ef4444 !important;
+            background-color: rgba(239, 68, 68, 0.15) !important;
+        }
+
+        .option-prefix {
+            font-weight: 600;
+            color: #38bdf8;
+            margin-right: 12px;
+            width: 20px;
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #38bdf8;
+            color: #0f172a;
+        }
+
+        .btn-primary:hover {
+            background-color: #0ea5e9;
+        }
+
+        .btn-success {
+            background-color: #22c55e;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #16a34a;
+        }
+
+        .btn-secondary {
+            background-color: #475569;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #334155;
+        }
+
+        .btn:disabled {
+            background-color: #334155;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .feedback-message {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .feedback-success {
+            background-color: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            display: block;
+        }
+
+        .feedback-error {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            display: block;
+        }
+
+        .score-board {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .score-num {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #38bdf8;
+            margin: 15px 0;
+        }
+
+        /* Right Panel Styles (Full Frame for 3D/AR Simulation) */
+        .panel-right {
+            width: 50%;
+            height: 100%;
+            background-color: #0f172a;
+            position: relative;
+        }
+
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: #000;
+        }
+
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Custom Scrollbar for left panel content */
+        .content-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .content-container::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .content-container::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 3px;
+        }
+        .content-container::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-title">
+            <h1>MEDIA PEMBELAJARAN INTERAKTIF: GERAK LURUS</h1>
+            <p>Materi Pembelajaran Fisika Kelas XI SMA — Fase F</p>
+        </div>
+        <div class="header-meta">
+            <div class="school">SMAN 1 TORJUN</div>
+            <div class="author">Penyusun: Nia Hotimah, S.Si., M.Pd.</div>
+        </div>
+    </header>
+
+    <!-- Main Content Workspace Grid Split Screen -->
+    <div class="workspace">
+        
+        <!-- Left Column Dashboard Panel -->
+        <div class="panel-left">
+            <nav class="tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'tujuan')">Tujuan</button>
+                <button class="tab-btn" onclick="switchTab(event, 'materi')">Uraian Materi</button>
+                <button class="tab-btn" onclick="switchTab(event, 'evaluasi')">Soal Evaluasi</button>
+            </nav>
+            
+            <div class="content-container">
+                
+                <!-- Tab Content: Tujuan Pembelajaran -->
+                <div id="tujuan" class="tab-content active">
+                    <h2>Tujuan Pembelajaran</h2>
+                    <div class="card">
+                        <div class="card-title">Capaian Pembelajaran (Fase F)</div>
+                        <p>Peserta didik mampu menganalisis konsep gerak lurus (beraturan dan berubah beraturan) serta menerapkannya dalam penyelesaian masalah kehidupan sehari-hari.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Indikator Ketercapaian Pembelajaran:</div>
+                        <ul>
+                            <li><strong>TP 1:</strong> Siswa dapat membedakan konsep posisi, jarak, perpindahan, kelajuan, dan kecepatan secara teliti.</li>
+                            <li><strong>TP 2:</strong> Siswa dapat menganalisis karakteristik Gerak Lurus Beraturan (GLB) melalui visualisasi grafik dan simulasi 3D interaktif.</li>
+                            <li><strong>TP 3:</strong> Siswa dapat menganalisis karakteristik Gerak Lurus Berubah Beraturan (GLBB) serta menghitung besaran-besaran fisis terkait secara presisi.</li>
+                        </ul>
+                    </div>
+                    <p style="font-size:0.85rem; color:#94a3b8; font-style:italic;">Petunjuk: Gunakan ruang simulasi di sebelah kanan halaman untuk memvisualisasikan kondisi nyata fenomena kinematika gerak lurus ini secara langsung.</p>
+                </div>
+
+                <!-- Tab Content: Uraian Materi -->
+                <div id="materi" class="tab-content">
+                    <h2>Uraian Materi</h2>
+                    <p>Gerak Lurus merupakan gerak suatu benda yang menempuh lintasan lurus. Konsep utama dibagi menjadi dua jenis utama berdasarkan kondisi kecepatannya:</p>
+                    
+                    <div class="card">
+                        <div class="card-title">1. Gerak Lurus Beraturan (GLB)</div>
+                        <p>Gerak suatu benda pada lintasan lurus dengan kecepatan tetap (\(v = 	ext{konstan}\)), sehingga percepatannya adalah nol (\(a = 0\)).</p>
+                        <p>Persamaan matematika utama:</p>
+                        <div class="formula-block">
+                            \(s = v \cdot t\)
+                        </div>
+                        <p style="font-size: 0.85rem; color: #a1a1aa;">Dimana: s = jarak/perpindahan (m), v = kecepatan (m/s), dan t = waktu (s).</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">2. Gerak Lurus Berubah Beraturan (GLBB)</div>
+                        <p>Gerak suatu benda pada lintasan lurus dengan percepatan konstan (\(a = 	ext{konstan}\)). Kecepatan benda berubah secara linier teratur terhadap waktu.</p>
+                        <p>Persamaan matematika utama:</p>
+                        <div class="formula-block">
+                            \(v_t = v_0 + a \cdot t\)
+                        </div>
+                        <div class="formula-block">
+                            \(s = v_0 \cdot t + rac{1}{2} a \cdot t^2\)
+                        </div>
+                        <div class="formula-block">
+                            \(v_t^2 = v_0^2 + 2 \cdot a \cdot s\)
+                        </div>
+                        <p style="font-size: 0.85rem; color: #a1a1aa;">Dimana: v0 = kecepatan awal (m/s), vt = kecepatan akhir (m/s), dan a = percepatan (m/s²).</p>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Evaluasi Pilihan Ganda -->
+                <div id="evaluasi" class="tab-content">
+                    <h2>Soal Evaluasi</h2>
+                    <div id="quiz-wrapper" class="quiz-container">
+                        <div class="quiz-progress" id="quiz-progress">Soal 1 dari 10</div>
+                        <div class="question-text" id="question-text">Memuat pertanyaan...</div>
+                        
+                        <div class="options-list" id="options-list">
+                            <!-- Diisi oleh Javascript -->
+                        </div>
+                        
+                        <div id="feedback-box" class="feedback-message"></div>
+
+                        <div class="quiz-actions">
+                            <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()" disabled>Sebelumnya</button>
+                            <button class="btn btn-success" id="btn-check" onclick="checkAnswer()">Cek Jawaban</button>
+                            <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Selanjutnya</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Right Column Panel: 3D/AR Embed Area -->
+        <div class="panel-right">
+            <div class="iframe-container">
+                <iframe src="https://asblr.com/KTfR6r" 
+                        allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" 
+                        title="Assemblr Edu 3D/AR Gerak Lurus Simulation Frame">
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab switching controller
+        function switchTab(event, tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Quiz Question Bank Data Storage Objects
+        const questions = [
+            {
+                q: "Seseorang berjalan ke timur sejauh 8 meter, kemudian berbalik arah ke barat sejauh 2 meter. Jarak dan perpindahan yang ditempuh orang tersebut adalah...",
+                options: ["10 meter dan 10 meter", "10 meter dan 6 meter", "6 meter dan 6 meter", "8 meter dan 2 meter", "2 meter dan 10 meter"],
+                correct: 1
+            },
+            {
+                q: "Sebuah mobil bergerak dengan kecepatan tetap 20 m/s selama 5 detik. Jarak yang ditempuh mobil tersebut adalah...",
+                options: ["4 m", "25 m", "50 m", "100 m", "200 m"],
+                correct: 3
+            },
+            {
+                q: "Karakteristik utama dari benda yang mengalami Gerak Lurus Beraturan (GLB) adalah...",
+                options: ["Kecepatannya selalu berubah secara acak", "Percepatannya bernilai positif dan konstan", "Kecepatannya konstan dan percepatannya nol", "Jarak tempuhnya selalu nol", "Lintasan geraknya berbentuk parabola"],
+                correct: 2
+            },
+            {
+                q: "Grafik hubungan antara kecepatan (v) terhadap waktu (t) pada GLB berbentuk...",
+                options: ["Garis lurus horizontal sejajar sumbu t", "Garis lurus miring ke atas dari titik nol", "Garis lengkung (parabola)", "Garis lurus vertikal sejajar sumbu v", "Garis putus-putus tidak beraturan"],
+                correct: 0
+            },
+            {
+                q: "Sebuah benda mula-mula diam, kemudian dipercepat dengan percepatan tetap sebesar 2 m/s². Kecepatan benda setelah bergerak selama 4 detik adalah...",
+                options: ["2 m/s", "4 m/s", "6 m/s", "8 m/s", "16 m/s"],
+                correct: 3
+            },
+            {
+                q: "Sebuah motor direm dari kecepatan 15 m/s hingga berhenti dalam waktu 3 detik. Perlambatan yang dialami motor tersebut adalah...",
+                options: ["1 m/s²", "3 m/s²", "5 m/s²", "10 m/s²", "45 m/s²"],
+                correct: 2
+            },
+            {
+                q: "Perhatikan beberapa kejadian berikut:\n1) Bola menggelinding di lapangan rumput lalu berhenti.\n2) Buah kelapa jatuh dari pohonnya.\n3) Mobil melaju dengan spidometer tetap di jalan tol.\n\nContoh dari GLBB dipercepat ditunjukkan oleh nomor...",
+                options: ["1 saja", "2 saja", "3 saja", "1 dan 2", "2 dan 3"],
+                correct: 1
+            },
+            {
+                q: "Sebuah truk mainan dilepas dari bagian atas bidang miring tanpa kecepatan awal. Jika truk menempuh jarak 4 m dalam waktu 2 detik, maka percepatan truk tersebut adalah...",
+                options: ["1 m/s²", "2 m/s²", "4 m/s²", "8 m/s²", "16 m/s²"],
+                correct: 1
+            },
+            {
+                q: "Besaran dalam fisika yang merupakan besaran skalar dan menyatakan panjang seluruh lintasan yang ditempuh oleh suatu benda adalah...",
+                options: ["Perpindahan", "Kecepatan", "Percepatan", "Jarak", "Posisi"],
+                correct: 3
+            },
+            {
+                q: "Sebuah kereta api bergerak dengan kecepatan 30 m/s lalu direm dengan perlambatan 2 m/s² hingga berhenti. Jarak total yang masih ditempuh kereta sejak pengereman adalah...",
+                options: ["15 m", "60 m", "150 m", "225 m", "450 m"],
+                correct: 3
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedAnswers = new Array(questions.length).fill(null);
+        let checkedQuestions = new Array(questions.length).fill(false);
+        let finalScore = 0;
+
+        function loadQuestion() {
+            const qData = questions[currentQuestion];
+            document.getElementById("quiz-progress").innerText = `Soal ${currentQuestion + 1} dari ${questions.length}`;
+            document.getElementById("question-text").innerText = qData.q;
+            
+            const optionsList = document.getElementById("options-list");
+            optionsList.innerHTML = "";
+            
+            const prefixes = ["A", "B", "C", "D", "E"];
+            
+            qData.options.forEach((opt, idx) => {
+                const optItem = document.createElement("div");
+                optItem.className = "option-item";
+                if (selectedAnswers[currentQuestion] === idx) {
+                    optItem.classList.add("selected");
+                }
+                
+                if (checkedQuestions[currentQuestion]) {
+                    if (idx === qData.correct) {
+                        optItem.classList.add("correct");
+                    } else if (selectedAnswers[currentQuestion] === idx) {
+                        optItem.classList.add("incorrect");
+                    }
+                }
+
+                optItem.onclick = () => selectOption(idx);
+                optItem.innerHTML = `<span class="option-prefix">${prefixes[idx]}.</span> <span>${opt}</span>`;
+                optionsList.appendChild(optItem);
+            });
+
+            const feedbackBox = document.getElementById("feedback-box");
+            if (checkedQuestions[currentQuestion]) {
+                showFeedback();
+                document.getElementById("btn-check").disabled = true;
+            } else {
+                feedbackBox.style.display = "none";
+                document.getElementById("btn-check").disabled = (selectedAnswers[currentQuestion] === null);
+            }
+
+            document.getElementById("btn-prev").disabled = (currentQuestion === 0);
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById("btn-next").innerText = "Selesai & Lihat Skor";
+            } else {
+                document.getElementById("btn-next").innerText = "Selanjutnya";
+            }
+        }
+
+        function selectOption(idx) {
+            if (checkedQuestions[currentQuestion]) return;
+            selectedAnswers[currentQuestion] = idx;
+            
+            const items = document.querySelectorAll(".option-item");
+            items.forEach((item, i) => {
+                if (i === idx) item.classList.add("selected");
+                else item.classList.remove("selected");
+            });
+            
+            document.getElementById("btn-check").disabled = false;
+        }
+
+        function checkAnswer() {
+            if (selectedAnswers[currentQuestion] === null) return;
+            checkedQuestions[currentQuestion] = true;
+            loadQuestion();
+        }
+
+        function showFeedback() {
+            const feedbackBox = document.getElementById("feedback-box");
+            const isCorrect = (selectedAnswers[currentQuestion] === questions[currentQuestion].correct);
+            
+            if (isCorrect) {
+                feedbackBox.className = "feedback-message feedback-success";
+                feedbackBox.innerText = "Jawaban Anda Benar!";
+            } else {
+                const prefixes = ["A", "B", "C", "D", "E"];
+                const correctLetter = prefixes[questions[currentQuestion].correct];
+                feedbackBox.className = "feedback-message feedback-error";
+                feedbackBox.innerText = `Jawaban Kurang Tepat. Kunci Jawaban yang Benar: ${correctLetter}`;
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion === questions.length - 1) {
+                calculateAndShowFinalScore();
+            } else {
+                currentQuestion++;
+                loadQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function calculateAndShowFinalScore() {
+            let correctCount = 0;
+            questions.forEach((q, idx) => {
+                if (selectedAnswers[idx] === q.correct) correctCount++;
+            });
+            
+            finalScore = (correctCount / questions.length) * 100;
+            
+            const container = document.getElementById("quiz-wrapper");
+            container.className = "score-board";
+            container.innerHTML = `
+                <h2>Hasil Evaluasi Mandiri</h2>
+                <p>Selamat! Anda telah menyelesaikan seluruh rangkaian soal latihan.</p>
+                <div class="score-num">${finalScore} / 100</div>
+                <p>Benar: <strong>${correctCount}</strong> dari <strong>${questions.length}</strong> Soal.</p>
+                <button class="btn btn-primary" style="margin-top:20px;" onclick="resetQuiz()">Ulangi Ujian</button>
+            `;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            selectedAnswers = new Array(questions.length).fill(null);
+            checkedQuestions = new Array(questions.length).fill(false);
+            
+            const wrapper = document.getElementById("quiz-wrapper");
+            wrapper.className = "quiz-container";
+            wrapper.innerHTML = `
+                <div class="quiz-progress" id="quiz-progress">Soal 1 dari 10</div>
+                <div class="question-text" id="question-text"></div>
+                <div class="options-list" id="options-list"></div>
+                <div id="feedback-box" class="feedback-message"></div>
+                <div class="quiz-actions">
+                    <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()">Sebelumnya</button>
+                    <button class="btn btn-success" id="btn-check" onclick="checkAnswer()">Cek Jawaban</button>
+                    <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Selanjutnya</button>
+                </div>
+            `;
+            loadQuestion();
+        }
+
+        window.onload = function() {
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>
